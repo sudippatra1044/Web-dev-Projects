@@ -1,0 +1,554 @@
+                                            /* ===== Reset & Base ===== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+html {
+  background-color: #161616;
+  color: #B5B3AA;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  padding: 20px 10px;
+}
+
+#main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+                                            /* ===== Header ===== */
+
+/* menu icon */
+
+#menu-icon {
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  align-items:center;
+}
+
+#menu-icon:hover {
+  background-color: #B5B3AA;
+}
+
+#menu-icon:hover .line {
+  border: 1px solid #0E0E0E;
+}
+
+.line {
+  width: 100%;
+  height: 0;
+  border: 1px solid #B5B3AA;
+}
+
+a[id="menu-icon-list"] {
+  background-color: transparent;
+  width: 30px;;
+  height: 30px;
+  position: absolute;
+}
+
+/* Menu icon list */
+
+#menu-list {
+  position: fixed;
+  top: 55px;
+  left: 14px;
+  width: 100px;
+  height: auto;
+  background-color: #292929;
+  display: none;
+}
+
+#menu-list:target {
+  display: block;
+}
+
+.list-item {
+  font-size: 0.8rem;
+  padding: 10px; 
+}
+
+.list-item:nth-child(even) {
+  background-color:#232323 ;
+}
+
+.list-item a[class="item"] {
+  text-decoration: none;
+  color:#B5B3AA;
+}
+
+/*l logo */
+
+#logo {
+  width: 80px;
+}
+
+/* sign-in button */
+
+#sign-in {
+  background-color: transparent;
+  color: #B5B3AA;
+  border: none;
+  padding: 3px;
+  border-radius: 5px;
+}
+
+#sign-in:hover {
+  background-color:#B5B3AA;
+  color: #0E0E0E;
+  cursor: pointer;
+}
+
+/* search box */
+
+#search-box {
+  display: flex;
+  margin-block: 20px;
+}
+
+#search-input, #search-submit-button {
+  border-radius: 0;
+  border: 0;
+  padding: 5px;;
+}
+
+#search-input {
+  width: 80%
+}
+
+#search-input:focus {
+  outline: none;
+}
+
+#search-submit-button {
+  width: 20%;
+  background-color: #3e3d3d;
+  color:#B5B3AA;
+  cursor: pointer;
+}
+
+hr {
+  border-color: #3e3d3d;
+}
+
+                                      /* ===== Media Queries(Header) ===== */
+
+/* Media quires 1 */
+
+@media (min-width: 480px) {
+  body {
+    padding-top: 0;
+    padding-inline: 0;
+  }
+
+ #logo {
+  margin-right: calc(65%);
+ }
+
+ #search-box {
+  position: absolute;
+  top: 23px;
+  right: 80px;
+  margin: 0;
+ }
+
+ hr {
+  margin-top: 200px;
+  border-color: transparent;
+ }
+
+ header {
+  background-image: url(https://wallpapercave.com/wp/wp15004389.webp);
+  background-size: 100% auto;
+  overflow: hidden;
+  padding: 20px;
+ }
+
+ #menu-list {
+  left: 24px;
+ }
+}
+
+/* Media quires 2 */
+
+@media (min-width: 780px) {
+  #logo {
+  margin-right: calc(75%);
+  width: 100px;
+ }
+
+ #search-box {
+  width: 30%;
+ }
+
+ hr {
+  margin-top: 350px;
+ }
+
+ #menu-list {
+  top: 60px;
+ }
+}
+
+/* Media quires 3 */
+
+@media (min-width: 1100px) {
+  #logo {
+  margin-right: calc(80%);
+  width: 110px;
+ }
+
+ #search-box {
+  width: 50%;
+  height: 40px;
+  top: 560px;
+  left: 355px;
+ }
+
+ hr {
+  margin-top: 500px;
+ }
+
+ #menu-list {
+  top: 70px;
+ }
+
+ #sign-in {
+  font-size: 1rem;
+ }
+
+ #main-header {
+  position: relative;
+ }
+
+ #menu-list {
+  position: absolute;
+  background-color: transparent;
+  top: -2px;
+  left: 190px;
+  }
+
+  #menu-list nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  a[class="item"] {
+    font-size: large;
+  }
+
+  .list-item:nth-child(even) {
+    background-color: transparent;
+  }
+
+  .list-item a[class="item"] {
+    text-decoration: none;
+    color:#B5B3AA;
+  }
+}
+
+                                         /* ===== Main body ===== */
+
+h1 {
+  margin: 30px 0 20px;
+  color: #EDEDE9;
+}
+
+h1 span {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: normal;
+}
+
+a[class~="episode-type"] {
+  text-decoration: none;
+  color: #7d7d7c;
+  margin-right: 3px;
+  font-size: 0.85rem;
+}
+
+nav[id="episode-type"] {
+  margin-block: 20px;
+}
+
+#all, #sub, #dub, #my-favourite {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.anime-card {
+  width: 47%;
+  transition: transform 0.5s ease;
+}
+
+.anime-card:hover {
+  transform: translateY(-5px);
+}
+
+.anime-card-link {
+  text-decoration: none;
+  color: #B5B3AA;
+}
+
+.anime-card-image {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.wrapper {
+  width: 100%;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+h2 {
+  font-size: 0.8rem;
+  font-weight: normal;
+  text-align: center;
+  width: 95%;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+a[class="back-to-top"] {
+  display: block;
+  margin: 50px 0 10px;
+  text-align: center;
+  text-decoration: none;
+  color:#5a5959;
+  font-size: 0.8rem;
+  border-bottom: 1px solid #5a5959;
+  padding-bottom: 10px;
+}
+
+a[class="back-to-top"]:hover {
+  color: #bdbdbd;
+}
+
+:is(#page-all #episode-type a[class~="sub"]:hover, a[class~="dub"]:hover, a[class~=my-favourite]:hover),
+:is(#page-sub #episode-type a[class~="all"]:hover, a[class~="dub"]:hover, a[class~=my-favourite]:hover),
+:is(#page-dub #episode-type a[class~="all"]:hover, a[class~="sub"]:hover, a[class~=my-favourite]:hover),
+:is(#page-my-favourite #episode-type a[class~="sub"]:hover, a[class~="dub"]:hover, a[class~=all]:hover) {
+  color: white;
+  transition: all 0.3s ease;
+}
+
+:is(#page-all #episode-type a[class~="all"]),
+:is(#page-sub #episode-type a[class~="sub"]),
+:is(#page-dub #episode-type a[class~="dub"]),
+:is(#page-my-favourite #episode-type a[class~="my-favourite"]) {
+  padding: 2px 4px 2px; 
+  background-color: grey; 
+  border-radius: 5px; 
+  color: rgb(242, 242, 242);
+}     
+
+                                /* ===== Media Queries(main-body) ===== */
+
+/* Media quires 1 */
+
+@media (min-width: 480px) {
+  main {
+    padding-inline: 10px;
+    position: relative;
+  }
+
+  h1 span {
+    font-size: 1rem;
+  }
+
+  a[class~="episode-type"] {
+    margin-right: 12px;
+    font-size: 1rem;
+  }
+
+  nav[id="episode-type"] {
+    margin: 0;
+    position: absolute;
+    top: 20px;
+    left: 110px;
+  }
+
+  #all, #sub, #dub, #my-favourite {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .anime-card {
+    width: 23%;
+  }
+
+  a[class="back-to-top"] {
+    font-size: 0.9rem;
+  }
+}
+
+/* Media quires 2 */
+
+@media (min-width: 780px) {
+  main {
+    padding-inline: 13px;
+  }
+
+  h1 span {
+    font-size: 1.05rem;
+  }
+
+  a[class~="episode-type"] {
+    margin-right: 12px;
+    font-size: 1.05rem;
+  }
+
+  nav[id="episode-type"] {
+    top: 22px;
+    left: 120px;
+  }
+
+  .anime-card {
+    width: 15.5%;
+  }
+
+  a[class="back-to-top"] {
+    font-size: 1rem;
+  }
+}
+
+/* Media quires 3 */
+
+@media (min-width: 1100px) {
+  main {
+    padding-inline: 20px;
+  }
+
+  h1 span {
+    font-size: 1.2rem;
+  }
+
+  a[class~="episode-type"] {
+    margin-right: 12px;
+    font-size: 1.2rem;
+  }
+
+  nav[id="episode-type"] {
+    top: 23px;
+    left: 130px;
+  }
+
+  .anime-card {
+    width: 15%;
+  }
+
+  a[class="back-to-top"] {
+    font-size: 1.2rem;
+  }
+}
+
+                                     /* ===== Footer ===== */
+
+a[class="contact-us"] {
+    display: block;
+    text-decoration: none;
+    color: #5a5959;
+    text-align: center;
+    margin-block: 20px;
+    font-size: 0.8rem;
+}
+
+a[class="contact-us"]:hover {
+    color: rgb(207, 206, 206);
+    transition: all 0.3s ease;
+}
+
+footer p {
+    font-size: 0.7rem;
+    text-align: center;
+    color: #5a5959;
+}
+
+#footer-logo {
+    width: 100px;
+    display: block;
+    margin: 30px auto 15px;
+}
+
+@media (min-width: 480px) {
+    footer {
+        padding-inline: 10px;
+    }
+
+    a[class="contact-us"] {
+        font-size: 0.9rem;
+    }
+
+    footer p {
+        font-size: 0.75rem;
+    }
+}
+
+@media (min-width: 780px) {
+    footer {
+        padding-inline: 13px;
+        position: relative;
+    }
+
+    a[class="contact-us"] {
+        font-size: 1rem;
+    }
+
+    footer p {
+        font-size: 0.85rem;
+        text-align: left;
+    }
+
+    #footer-logo {
+        position: absolute;
+        bottom: -12px;
+        right: 15px;
+    }
+}
+
+@media (min-width: 1100px) {
+    footer {
+        padding-inline: 20px;
+    }
+
+    a[class="contact-us"] {
+        font-size: 1.1rem;
+    }
+
+    footer p {
+        font-size: 0.9rem;
+    }
+
+    #footer-logo {
+        width: 120px;
+        right: 21px;
+    }
+}
+
+
+                                    
+
+                             
+
+
